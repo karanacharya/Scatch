@@ -1,14 +1,26 @@
 const express = require('express');
 const app = express();
-
 const cookieParser = require('cookie-parser');
+const expressSession = require('express-session');
+const flash = require('connect-flash');
+
 const jwt = require("jsonwebtoken");
 const path = require('path');
 const db = require("./config/mongoose-connection");
 
+require("dotenv").config();
+
 const userRouter = require("./routes/userRouter")
 const ownerRouter = require("./routes/ownerRouter")
 const productRouter = require("./routes/productRouter")
+const index = require("./routes/index");
+
+app.use(expressSession({
+    resave:false,
+    saveUninitialized:false,
+    secret: process.env.EXPRESS_SESSION_SECRET,
+}))
+app.use(flash());
 
 app.use(express.json());
 app.use(express.urlencoded({extended: true}));
@@ -20,6 +32,7 @@ app.set("view engine", "ejs");
 app.use("/users", userRouter)
 app.use("/products", productRouter)
 app.use("/owners", ownerRouter)
+app.use("/", index )
 
 
 

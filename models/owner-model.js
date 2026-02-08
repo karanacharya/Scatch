@@ -4,10 +4,11 @@ const ownerSchema = mongoose.Schema({
      fullname:String,
      email:String,
      password:String,
-     product:{
-        type: Array,
-        default:[],
-     },
+     product:[{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'product',
+        
+     }],
      picture:String,
     gstnumber:Number, 
 

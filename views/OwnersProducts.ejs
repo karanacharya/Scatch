@@ -1,0 +1,39 @@
+<%- include('./partials/header') %>
+
+    <div class="w-full min-h-screen px-4 py-6 sm:px-6 sm:py-8 md:px-10 md:py-12 lg:px-20 lg:py-16">
+        <div class="max-w-7xl mx-auto">
+            <h1 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-6 sm:mb-8">Products created by owners</h1>
+
+            <% if (typeof products !== 'undefined' && products.length > 0) { %>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+                    <% products.forEach(function(product){ %>
+                        <div class="w-full min-w-0 rounded shadow-md overflow-hidden">
+                            <div class="w-full h-40 sm:h-48 md:h-52 flex items-center justify-center bg-[<%= product.bgcolor %>]">
+                                <img class="w-full h-full object-cover"
+                                    src="data:image/jpeg;base64,<%= product.image.toString('base64') %>" alt="">
+                            </div>
+                            <div
+                                class="flex justify-between bg-[<%= product.panelcolor %>] items-center px-4 py-4 text-[<%= product.textcolor %>]">
+                                <div class="min-w-0 flex-1 mr-2">
+                                    <h3 class="truncate">
+                                        <%= product.name %>
+                                    </h3>
+                                    <h4>₹ <%= product.price %>
+                                    </h4>
+                                </div>
+                                <a href="/addtocart/<%= product._id %>" class="w-8 h-8 flex items-center justify-center rounded-full 
+                            bg-white shadow-md text-gray-700  
+                            transition shrink-0">
+                                      <i class="ri-add-line text-sm hover:text-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <% }) %>
+                </div>
+            <% } else { %>
+                <p class="text-gray-600">No products yet. Create products from the admin dashboard.</p>
+            <% } %>
+        </div>
+    </div>
+
+<%- include('./partials/footer') %>

@@ -1,11 +1,15 @@
 const mongoose = require('mongoose');
+const debug = require('debug')('development:test');
+const config = require('config')
 
-mongoose.connect("mongodb://127.0.0.1:27017/scatch")
+
+mongoose.connect(`${config.get("MONGODB_URI")}/scatch`)
 .then(function(){
-    console.log("Connnected");
+    debug("Connnected");
+    // ("");
     
 }).catch(function(err){
-    console.log(err);
+    debug(err);
 })
 
 

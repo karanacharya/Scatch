@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+</head>
+
+<body class="bg-[#eaf2e7]">
+
+    <!-- HEADER / NAVBAR -->
+    <header class="bg-[#4c6ea4]  sticky shadow-md top-0 z-50">
+
+
+        <nav class="max-w-7xl  mx-auto px-6 py-4 flex items-center justify-between">
+
+            <!-- Logo -->
+            <dFiv class="text-2xl font-bold text-white">
+                <a href="/">Scatch</a>
+            </dFiv>
+
+            <% var loggedin= typeof loggedin !=="undefined" ? loggedin: true %>
+                <% if(loggedin){ %>
+                    <ul class="flex items-center gap-6 text-white font-medium">
+                        <li>
+                            <a href="/shop" class="hover:text-indigo-600 transition">
+                                Shop
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/shop/cart" class="hover:text-indigo-600 transition">
+                                Cart
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/owners/admin" class="hover:text-indigo-600 transition">
+                                 Admin Dashboard
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/users/logout"
+                                class="bg-red-600 text-white px-4 py-2 rounded-lg shadow hover:bg-red-700 transition">
+                                Logout
+                            </a>
+                        </li>
+                    </ul>
+                    <% } %>
+
+                        <!-- Navigation Links -->
+
+
+        </nav>
+
+    </header>

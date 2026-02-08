@@ -1,8 +1,15 @@
-const epxress = require('express');
+const epxress = require("express");
 const router = epxress.Router();
+const { registerUser , loginUser, logoutUser} = require("../controllers/authController");
 
-router.get("/", function(req,res){
-    res.send("Hey karan this is the user Router")
-})
+
+//Registering a User.
+router.post("/register", registerUser);
+
+//Login a user
+router.post("/login", loginUser);
+
+//logout a user
+router.get('/logout',logoutUser);
 
 module.exports = router;
