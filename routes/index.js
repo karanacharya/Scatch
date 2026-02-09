@@ -7,7 +7,8 @@ const e = require("connect-flash");
 
 router.get("/", function (req, res) {
   let error = req.flash("error");
-  res.render("index", { error, loggedin: false });
+  let success = req.flash("success");
+  res.render("index", { error, success, loggedin: false });
 });
 
 

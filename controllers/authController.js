@@ -31,8 +31,9 @@ module.exports.registerUser = async function (req, res) {
           //setting up jwt token
             let token = generateToken(user);
             res.cookie("token", token);
-            console.log(user);
-           res.send("User Registered Successfully");
+            req.flash("success", "Account created successfully, Login to continue");
+            res.redirect("/");
+          
         }
       });
     });
