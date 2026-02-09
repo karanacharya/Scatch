@@ -1,9 +1,7 @@
 const mongoose = require('mongoose');
-const debug = require('debug')('development:test');
-const config = require('config')
 
 
-mongoose.connect(`${config.get("MONGODB_URI")}/scatch`)
+mongoose.connect(process.env.MONGODB_URI)
 .then(function(){
     debug("Connnected");
     // ("");
